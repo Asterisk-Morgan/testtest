@@ -1,26 +1,15 @@
-"use client";
-
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-type ScoreDisplayProps = {
+interface ScoreDisplayProps {
   score: number;
-  rows: number;
-  level: number;
-};
+}
 
-const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score, rows, level }) => {
+const ScoreDisplay: React.FC<ScoreDisplayProps> = ({ score }) => {
   return (
-    <Card>
-      <CardHeader className="p-4">
-        <CardTitle className="text-lg">Stats</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2 p-4 pt-0 text-sm">
-        <div className="flex justify-between"><span>Score:</span> <span>{score}</span></div>
-        <div className="flex justify-between"><span>Lines:</span> <span>{rows}</span></div>
-        <div className="flex justify-between"><span>Level:</span> <span>{level}</span></div>
-      </CardContent>
-    </Card>
+    <div className="p-4 bg-gray-800 border-2 border-gray-500 rounded-lg text-white">
+      <h2 className="text-lg font-bold">Score</h2>
+      <p className="text-4xl font-mono">{score}</p>
+    </div>
   );
 };
 

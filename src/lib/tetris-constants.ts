@@ -1,64 +1,76 @@
-export const BOARD_WIDTH = 10;
-export const BOARD_HEIGHT = 20;
+// ゲームボードのサイズ
+export const GRID_WIDTH = 10;
+export const GRID_HEIGHT = 20;
 
-export type Board = (string | null)[][];
-
-export const createBoard = (): Board =>
-  Array.from({ length: BOARD_HEIGHT }, () => Array(BOARD_WIDTH).fill(null));
-
-export const TETROMINOES: { [key: string]: { shape: number[][] } } = {
-  'I': {
+// テトリミノの形状と色を定義
+export const TETROMINOS = {
+  0: { shape: [[0]], color: 'bg-transparent' }, // 空の形状
+  I: {
     shape: [
-      [0, 1, 0, 0],
-      [0, 1, 0, 0],
-      [0, 1, 0, 0],
-      [0, 1, 0, 0],
+      [0, 'I', 0, 0],
+      [0, 'I', 0, 0],
+      [0, 'I', 0, 0],
+      [0, 'I', 0, 0],
     ],
+    color: 'bg-cyan-500',
   },
-  'J': {
+  J: {
     shape: [
-      [0, 1, 0],
-      [0, 1, 0],
-      [1, 1, 0],
+      [0, 'J', 0],
+      [0, 'J', 0],
+      ['J', 'J', 0],
     ],
+    color: 'bg-blue-500',
   },
-  'L': {
+  L: {
     shape: [
-      [0, 1, 0],
-      [0, 1, 0],
-      [0, 1, 1],
+      [0, 'L', 0],
+      [0, 'L', 0],
+      [0, 'L', 'L'],
     ],
+    color: 'bg-orange-500',
   },
-  'O': {
+  O: {
     shape: [
-      [1, 1],
-      [1, 1],
+      ['O', 'O'],
+      ['O', 'O'],
     ],
+    color: 'bg-yellow-500',
   },
-  'S': {
+  S: {
     shape: [
-      [0, 1, 1],
-      [1, 1, 0],
+      [0, 'S', 'S'],
+      ['S', 'S', 0],
       [0, 0, 0],
     ],
+    color: 'bg-green-500',
   },
-  'T': {
+  T: {
     shape: [
-      [0, 0, 0],
-      [1, 1, 1],
-      [0, 1, 0],
-    ],
-  },
-  'Z': {
-    shape: [
-      [1, 1, 0],
-      [0, 1, 1],
+      ['T', 'T', 'T'],
+      [0, 'T', 0],
       [0, 0, 0],
     ],
+    color: 'bg-purple-500',
+  },
+  Z: {
+    shape: [
+      ['Z', 'Z', 0],
+      [0, 'Z', 'Z'],
+      [0, 0, 0],
+    ],
+    color: 'bg-red-500',
   },
 };
 
-export const TETROMINO_KEYS = ['I', 'J', 'L', 'O', 'S', 'T', 'Z'];
+// ランダムなテトリミノを生成する関数
+export const randomTetromino = () => {
+  const tetrominos = 'IJLOSTZ';
+  const randTetromino = tetrominos[Math.floor(Math.random() * tetrominos.length)];
+  return TETROMINOS[randTetromino as keyof typeof TETROMINOS];
+};
 
-// Cyclical sequence of colors: Blue, Purple, Red.
-export const BLOCK_COLORS = ['#0000FF', '#800080', '#FF0000'];
+// 指定された配色サイクル
+// 今回はTailwindの色名で表現し、randomTetrominoでランダムに選択するため直接は使いませんが、
+// 要件に合わせてサイクリックにしたい場合はこの配列を利用します。
+export const COLOR_CYCLE = ['bg-blue-500', 'bg-purple-500', 'bg-red-500'];

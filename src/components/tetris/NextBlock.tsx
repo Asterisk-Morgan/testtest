@@ -1,70 +1,34 @@
-"use client";
-
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { STAGE } from '../../lib/stage';
 
-type Piece = {
-  shape: number[][];
-  color: string;
-};
+interface NextBlockProps {
+  nextTetromino: any; // TODO: 型をより具体的にする
+}
 
-type NextBlockProps = {
-  piece: Piece | null;
-};
+const NextBlock: React.FC<NextBlockProps> = ({ nextTetromino }) => {
+  // プレビュー用の小さなグリッドを生成
+  const stage: STAGE = Array.from(Array(4), () => new Array(4).fill([0, 'clear']));
 
-const NextBlock: React.FC<NextBlockProps> = ({ piece }) => {
-  const previewGridSize = 4;
-  const grid = Array.from({ length: previewGridSize }, () => Array(previewGridSize).fill(null));
-
-  if (piece) {
-    const shape = piece.shape;
-    const yOffset = Math.floor((previewGridSize - shape.length) / 2);
-    const xOffset = Math.floor((previewGridSize - (shape[0]?.length || 0)) / 2);
-
-    shape.forEach((row, y) => {
-      row.forEach((cell, x) => {
-        if (cell) {
-          const gridY = y + yOffset;
-          const gridX = x + xOffset;
-          if (gridY < previewGridSize && gridX < previewGridSize) {
-            grid[gridY][gridX] = piece.color;
-          }
-        }
-      });
+  nextTetromino.shape.forEach((row: any[], y: number) => {
+    row.forEach((value, x) => {
+      if (value !== 0) {
+        stage[y][x] = [value, 'merged'];
+      }
     });
-  }
+  });
 
   return (
-    <Card>
-      <CardHeader className="p-4">
-        <CardTitle className="text-lg">Next</CardTitle>
-      </CardHeader>
-      <CardContent className="p-4 pt-0">
-        <div
-          className="grid gap-px bg-border"
-          style={{
-            gridTemplateRows: `repeat(${previewGridSize}, 1fr)`,
-            gridTemplateColumns: `repeat(${previewGridSize}, 1fr)`,
-            width: '80px',
-            height: '80px',
-            borderRadius: 'var(--radius)',
-          }}
-        >
-          {grid.map((row, y) =>
-            row.map((color, x) => (
-              <div
-                key={`${y}-${x}`}
-                className="w-full aspect-square"
-                style={{ 
-                  backgroundColor: color || 'transparent',
-                  borderRadius: '2px'
-                }}
-              />
-            ))
-          )}
-        </div>
-      </CardContent>
-    </Card>
+    <div className="p-4 bg-gray-800 border-2 border-gray-500 rounded-lg text-white">
+      <h2 className="text-lg font-bold mb-2">Next</h2>
+      <div className="grid grid-rows-4 grid-cols-4 gap-px">
+        {stage.map((row, y) =>
+          row.map((cell, x) => {
+            const color = cell[0] !== 0 ? nextTetromino.color : 'bg-gray-900';
+            return <div key={`${y}-${x}`} className={`w-8 h-8 ${color}`}></div>;
+          })
+        )}
+      </div>
+    </div>
   );
 };
 

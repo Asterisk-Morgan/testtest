@@ -1,44 +1,26 @@
-"use client";
-
 import React from 'react';
-import type { Board } from '@/lib/tetris-constants';
+import { STAGE } from '../../lib/stage';
+import { TETROMINOS } from '../../lib/tetris-constants';
 
-type CellProps = {
-  color: string | null;
-};
+interface GameBoardProps {
+  stage: STAGE;
+}
 
-// Memoized cell for performance optimization
-const Cell: React.FC<CellProps> = ({ color }) => (
-  <div
-    className="w-full aspect-square"
-    style={{
-      backgroundColor: color || 'transparent',
-      boxShadow: color ? 'inset 2px 2px 4px rgba(255,255,255,0.2), inset -2px -2px 4px rgba(0,0,0,0.4)' : 'none',
-      borderRadius: '2px',
-    }}
-  />
-);
-const MemoizedCell = React.memo(Cell);
+const GameBoard: React.FC<GameBoardProps> = ({ stage }) => {
+  // stageが空配列の場合にエラーが発生するのを防ぐガード節
+  if (!stage || stage.length === 0 || !stage[0]) {
+    return null; // もしくはローディング表示など
+  }
 
-type GameBoardProps = {
-  board: Board;
-};
-
-const GameBoard: React.FC<GameBoardProps> = ({ board }) => {
   return (
-    <div
-      className="grid gap-px p-1 bg-border"
-      style={{
-        gridTemplateRows: `repeat(${board.length}, 1fr)`,
-        gridTemplateColumns: `repeat(${board[0].length}, 1fr)`,
-        border: '4px solid hsl(var(--border))',
-        borderRadius: 'var(--radius)',
-        width: 'clamp(200px, 40vw, 300px)',
-        aspectRatio: '10 / 20',
-      }}
-    >
-      {board.map((row, y) =>
-        row.map((color, x) => <MemoizedCell key={`${y}-${x}`} color={color} />)
+    <div className="grid gap-px" style={{ gridTemplateRows: `repeat(${stage.length}, 1fr)`, gridTemplateColumns: `repeat(${stage[0].length}, 1fr)` }}>
+      {stage.map((row, y) =>
+        row.map((cell, x) => {
+          const tetrominoKey = cell[0] as keyof typeof TETROMINOS;
+          const color = TETROMINOS[tetrominoKey]?.color || 'bg-gray-900';
+          const border = cell[0] === 0 ? 'border-gray-700' : 'border-gray-500';
+          return <div key={`${y}-${x}`} className={`aspect-square ${color} border-b border-r ${border}`}></div>;
+        })
       )}
     </div>
   );
